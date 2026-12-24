@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["IDI", "ICI", "OOO"],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "D": { "item": "minecraft:diamond" },
+    "C": { "item": "minecraft:crafting_table" },
+    "O": { "item": "minecraft:obsidian" }
+  },
+  "result": { "item": "armorevolution:armory" }
+}

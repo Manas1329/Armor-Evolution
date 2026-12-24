@@ -1,0 +1,8 @@
+[{
+  "modid": "armorevolution",
+  "name": "Armor Evolution",
+  "description": "Diamond armor earns experience and is permanently reinforced in the Armory.",
+  "version": "${version}",
+  "mcversion": "${mcversion}",
+  "authorList": []
+}]

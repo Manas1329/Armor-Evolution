@@ -1,0 +1,27 @@
+tile.armorevolution.armory.name=Armory
+
+armorevolution.tooltip.tier=Armor Evolution Tier: %s / %s
+armorevolution.tooltip.armor=Additional Armor: +%s
+armorevolution.tooltip.toughness=Additional Toughness: +%s
+armorevolution.tooltip.xp=Evolution XP: %s / %s
+armorevolution.tooltip.available=Upgrade Available
+armorevolution.tooltip.max=Maximum Evolution Reached
+
+armorevolution.gui.reinforce=Reinforce
+armorevolution.gui.tier=Tier %s / %s
+armorevolution.gui.bonus=Now +%s armor +%s tough
+armorevolution.gui.next=Next +%s / +%s
+armorevolution.gui.mandatory=Mandatory (left diamond slot)
+armorevolution.gui.missing=Missing: %s of %s
+armorevolution.gui.partial=Partial: %s of %s
+armorevolution.gui.complete=Complete: %s of %s
+
+armorevolution.status.no_armor=Insert a piece of diamond armor
+armorevolution.status.max_tier=Maximum Evolution Reached
+armorevolution.status.need_xp=Not enough XP. Recipe appears when full.
+armorevolution.status.no_recipe=No recipe (check the material pool config)
+armorevolution.status.need_diamonds=Put 4 diamonds in the left diamond slot
+armorevolution.status.need_materials=Add the listed materials to the grid
+armorevolution.status.output_blocked=Empty the output slot first
+armorevolution.status.ready=Ready to reinforce
+armorevolution.status.done=Take your armor from the output slot

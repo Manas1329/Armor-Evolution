@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "top": "armorevolution:blocks/armory_top",
+    "side": "armorevolution:blocks/armory_side",
+    "bottom": "armorevolution:blocks/armory_bottom"
+  }
+}
