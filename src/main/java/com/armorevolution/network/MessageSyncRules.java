@@ -20,6 +20,7 @@ public class MessageSyncRules implements IMessage {
     @Override
     public void toBytes(ByteBuf buf) {
         buf.writeInt(rules.maxTier);
+        buf.writeInt(rules.mandatoryDiamonds);
         buf.writeDouble(rules.armorPerTier);
         buf.writeDouble(rules.toughnessPerTier);
         buf.writeInt(rules.xpRequired.length);
@@ -32,6 +33,7 @@ public class MessageSyncRules implements IMessage {
     public void fromBytes(ByteBuf buf) {
         rules = new Rules();
         rules.maxTier = buf.readInt();
+        rules.mandatoryDiamonds = buf.readInt();
         rules.armorPerTier = buf.readDouble();
         rules.toughnessPerTier = buf.readDouble();
         rules.xpRequired = new int[buf.readInt()];

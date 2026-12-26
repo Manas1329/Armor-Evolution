@@ -60,6 +60,31 @@ public final class ArmorData {
         if (next != current) tag(stack).setInteger(XP, next);
     }
 
+    public static void setXp(ItemStack stack, int xp, Rules rules) {
+        if (isMaxed(stack, rules)) {
+            tag(stack).setInteger(XP, 0);
+            return;
+        }
+        int clamped = Math.max(0, Math.min(xp, getRequiredXp(stack, rules)));
+        tag(stack).setInteger(XP, clamped);
+    }
+
+    public static void setLevel(ItemStack stack, int level, Rules rules) {
+        int clamped = Math.max(0, Math.min(level, rules.maxTier));
+        NBTTagCompound tag = tag(stack);
+        tag.setInteger(LEVEL, clamped);
+        tag.setInteger(XP, 0);
+        tag.removeTag(RECIPE);
+    }
+
+    public static void reset(ItemStack stack) {
+        NBTTagCompound tag = stack.getTagCompound();
+        if (tag == null) return;
+        tag.removeTag(XP);
+        tag.removeTag(LEVEL);
+        tag.removeTag(RECIPE);
+    }
+
     /** Moves the piece up one tier and clears XP and the used recipe. */
     public static void advanceTier(ItemStack stack, Rules rules) {
         int next = getLevel(stack, rules) + 1;

@@ -1,6 +1,7 @@
 package com.armorevolution.tileentity;
 
 import com.armorevolution.progression.UpgradeLogic;
+import com.armorevolution.recipes.RecipeManager;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
@@ -14,6 +15,9 @@ public class TileArmory extends TileEntity {
     private final ItemStackHandler inventory = new ItemStackHandler(UpgradeLogic.SIZE) {
         @Override
         protected void onContentsChanged(int slot) {
+            if (slot == UpgradeLogic.ARMOR && world != null && !world.isRemote) {
+                RecipeManager.ensureRecipe(inventory.getStackInSlot(UpgradeLogic.ARMOR));
+            }
             markDirty();
         }
     };

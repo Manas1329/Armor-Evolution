@@ -11,9 +11,11 @@ import java.util.List;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.init.Items;
+import net.minecraft.init.SoundEvents;
 import net.minecraft.inventory.Container;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.SoundCategory;
 import net.minecraftforge.items.ItemStackHandler;
 import net.minecraftforge.items.SlotItemHandler;
 
@@ -103,6 +105,9 @@ public class ContainerArmory extends Container {
         @Override
         public void onSlotChanged() {
             super.onSlotChanged();
+            if (index == UpgradeLogic.ARMOR && !tile.getWorld().isRemote) {
+                RecipeManager.ensureRecipe(getStack());
+            }
             tile.markDirty(); // shift-click edits stacks in place
         }
     }
@@ -124,8 +129,36 @@ public class ContainerArmory extends Container {
             return false;
         }
         if (!UpgradeLogic.upgrade(tile.getInventory(), ModConfig.rules)) return false;
+        if (ModConfig.playReinforcementSound) {
+            tile.getWorld().playSound(null, tile.getPos(), SoundEvents.BLOCK_ANVIL_USE,
+                    SoundCategory.BLOCKS, 1.0F, 1.0F);
+        }
         tile.markDirty();
         detectAndSendChanges();
+        return true;
+    }
+
+    @Override
+    public void onContainerClosed(EntityPlayer playerIn) {
+        super.onContainerClosed(playerIn);
+        if (playerIn.world.isRemote) return;
+        ItemStackHandler inv = tile.getInventory();
+        boolean changed = false;
+        changed |= returnSlot(playerIn, inv, UpgradeLogic.DIAMOND);
+        for (int i = 0; i < 9; i++) {
+            changed |= returnSlot(playerIn, inv, UpgradeLogic.GRID_START + i);
+        }
+        if (changed) {
+            tile.markDirty();
+        }
+    }
+
+    private static boolean returnSlot(EntityPlayer player, ItemStackHandler inv, int slot) {
+        ItemStack stack = inv.extractItem(slot, Integer.MAX_VALUE, false);
+        if (stack.isEmpty()) return false;
+        if (!player.inventory.addItemStackToInventory(stack) && !stack.isEmpty()) {
+            player.dropItem(stack, false);
+        }
         return true;
     }
 
